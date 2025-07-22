@@ -20,6 +20,8 @@ services:
     secrets:
       - db_password
       - db_user
+    volumes:
+       - db_data:/var/lib/postgresql/data
 
   adminer:
     image: adminer
@@ -32,3 +34,6 @@ secrets:
     file: secrets/db_user.txt
   db_password:
     file: secrets/db_password.txt
+
+volumes:
+  db_data:
