@@ -3,19 +3,23 @@ from bs4 import BeautifulSoup
 import psycopg2
 import json
 import time
+import os
 
 PUZZLE_ID = 77053
 URL = f"https://www.nonograms.org/nonograms/i/{PUZZLE_ID}"
 
+secrets_path = os.getenv("SECRETS_PATH", "secrets")
+file_ending = ".txt" if secrets_path == "secrets" else ""
+dbname = os.getenv("POSTGRES_DB", "nonograms")
 
-
-print(f"URL: {URL}")
+for item in os.listdir("."):
+  print(item)
 
 print("trying to connect to database.")
 conn = psycopg2.connect(
-  dbname = "nonograms",
-  user = open("/run/secrets/db_user").read().strip(),
-  password = open("/run/secrets/db_password").read().strip(),
+  dbname = dbname,
+  user = open(f"{secrets_path}/db_user{file_ending}").read().strip(),
+  password = open(f"{secrets_path}/db_password{file_ending}").read().strip(),
   host = "db",
   port = "5432"
 )

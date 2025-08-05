@@ -33,6 +33,9 @@ services:
     build: ./scraper
     depends_on:
       - db
+    environment:
+      SECRETS_PATH: /run/secrets
+      POSTGRES_DB: nonograms
     secrets:
       - db_user
       - db_password
